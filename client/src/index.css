@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Design tokens (RGB channels so Tailwind opacity modifiers work) */
+:root {
+  --bg: 250 250 247; --fg: 11 15 13; --muted: 107 114 110; --card: 255 255 255; --subtle: 243 244 240; --border: 231 232 227;
+  --brand: 25 229 139; --brand-2: 184 243 74; --brand-fg: 4 33 15;
+  --pending: 245 158 11; --accepted: 59 130 246; --assigned: 139 92 246; --collected: 22 163 74; --rejected: 239 68 68;
+}
+.dark {
+  --bg: 10 13 12; --fg: 242 245 243; --muted: 138 145 141; --card: 15 20 18; --subtle: 20 26 23; --border: 30 37 34;
+  --pending: 251 191 36; --accepted: 96 165 250; --assigned: 167 139 250; --collected: 74 222 128; --rejected: 248 113 113;
+}
+
+@layer base {
+  * { @apply border-border; }
+  html { scroll-behavior: smooth; }
+  body { @apply bg-bg text-fg font-sans antialiased; font-feature-settings: 'cv11', 'ss01'; }
+  :focus-visible { @apply outline-none ring-2 ring-brand ring-offset-2 ring-offset-bg; }
+  ::selection { background: rgb(var(--brand) / 0.35); }
+}
+
+@layer components {
+  .dot-grid { background-image: radial-gradient(rgb(var(--fg) / 0.08) 1px, transparent 1px); background-size: 22px 22px; }
+  .glow { background: radial-gradient(closest-side, rgb(var(--brand) / 0.35), transparent); filter: blur(40px); }
+  .text-gradient { @apply bg-brand-gradient bg-clip-text text-transparent; }
+  .hairline { @apply border border-border; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+}
+
+.leaflet-container { font-family: inherit; border-radius: 12px; }

@@ -1,0 +1,12 @@
+import mongoose from 'mongoose';
+
+// Persistent session store (survives restarts, works across multiple instances).
+const schema = new mongoose.Schema({
+  user: { type: mongoose.Schema.Types.ObjectId, ref: 'User', required: true, index: true },
+  tokenHash: { type: String, required: true, unique: true },
+  expiresAt: { type: Date, required: true },
+  userAgent: String,
+});
+schema.index({ expiresAt: 1 }, { expireAfterSeconds: 0 }); // TTL cleanup
+
+export const RefreshToken = mongoose.model('RefreshToken', schema);
